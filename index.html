@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Posada 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --rojo: #8e1525;
+  --verde: #103e30;
+  --dorado: #e8c477;
+  --crema: #fff7e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--crema);
+  background:
+    radial-gradient(ellipse at top, #235b46, transparent 70%),
+    linear-gradient(160deg, #071c17, #123b2e, #061b16);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(#fff8 1px, transparent 2px),
+    radial-gradient(#e8c47788 1px, transparent 2px);
+  background-size: 80px 80px, 130px 130px;
+  pointer-events: none;
+}
+
+/* LUCES NAVIDEÑAS */
+
+.luces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+}
+
+.luz {
+  width: 12px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd76a;
+  box-shadow: 0 0 18px #ffd76a;
+  animation: brillar 1.8s infinite alternate;
+}
+
+.luz:nth-child(even) {
+  background: #ff6575;
+  box-shadow: 0 0 18px #ff6575;
+  animation-delay: .7s;
+}
+
+@keyframes brillar {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+/* NIEVE */
+
+.nieve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.copo {
+  position: absolute;
+  top: -30px;
+  color: white;
+  opacity: .8;
+  animation: caer linear infinite;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 18px 40px;
+}
+
+.pantalla {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.estrella {
+  font-size: 45px;
+  color: var(--dorado);
+  filter: drop-shadow(0 0 12px #e8c477);
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.subtitulo {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+/* NUEVA TIPOGRAFÍA DEL TÍTULO */
+
+.titulo {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 14vw, 95px);
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.2;
+  color: #ffe1a1;
+  margin: 15px 0;
+  text-shadow:
+    0 0 12px rgba(232, 196, 119, .5),
+    0 0 30px rgba(214, 167, 72, .3);
+}
+
+.descripcion {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 25px auto;
+  max-width: 350px;
+}
+
+/* SOBRE NAVIDEÑO */
+
+.sobre {
+  width: 250px;
+  height: 170px;
+  background: #a31c2d;
+  margin: 45px auto 35px;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 15px 40px #0007;
+  cursor: pointer;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.sobre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c52b3e;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+}
+
+.sobre::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--dorado);
+  color: var(--rojo);
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 3px 12px #0004;
+}
+
+/* BOTÓN */
+
+.boton {
+  border: 1px solid #ffe0a0;
+  border-radius: 35px;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #f7db9a, #c99c48);
+  color: #492c12;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #e8c47755;
+  transition: transform .3s;
+}
+
+.boton:hover {
+  transform: scale(1.05);
+}
+
+/* TARJETA DE INVITACIÓN */
+
+.tarjeta {
+  display: none;
+  background: linear-gradient(160deg, #fffaf0, #f3e4c9);
+  color: #244033;
+  border: 5px double #d7ad5c;
+  border-radius: 18px;
+  padding: 30px 22px;
+  box-shadow: 0 20px 60px #0008;
+  animation: aparecer .8s ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tarjeta .titulo {
+  color: #9d2634;
+  text-shadow: none;
+  font-size: clamp(60px, 13vw, 85px);
+}
+
+.adornos {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.separador {
+  color: #bb9248;
+  letter-spacing: 8px;
+  margin: 22px 0;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #9d2634;
+  margin-bottom: 7px;
+}
+
+.dato {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 23px;
+}
+
+.fecha-grande {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: bold;
+  color: #9d2634;
+  line-height: 1.1;
+}
+
+/* CUENTA REGRESIVA */
+
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.caja {
+  background: #174b3a;
+  color: white;
+  border-radius: 9px;
+  padding: 12px 5px;
+  flex: 1;
+  max-width: 80px;
+}
+
+.numero {
+  display: block;
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffe1a1;
+}
+
+.unidad {
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.mensaje-final {
+  font-family: 'Great Vibes', cursive;
+  font-size: 37px;
+  color: #a52635;
+  margin: 25px 0 10px;
+}
+
+.volver {
+  background: transparent;
+  color: #6b4535;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.pie {
+  font-size: 11px;
+  opacity: .65;
+  margin-top: 25px;
+}
+
+/* CELULARES */
+
+@media (max-width: 400px) {
+  .tarjeta {
+    padding: 25px 15px;
+  }
+
+  .descripcion {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LUCES -->
+
+<div class="luces" aria-hidden="true">
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+  <div class="luz"></div>
+</div>
+
+<!-- NIEVE -->
+
+<div class="nieve" id="nieve" aria-hidden="true"></div>
+
+<main class="contenedor">
+
+  <!-- PORTADA -->
+
+  <section class="pantalla" id="inicio">
+
+    <div class="estrella">✦</div>
+
+    <p class="subtitulo">
+      Una noche muy especial
+    </p>
+
+    <h1 class="titulo">
+      Nuestra Posada
+    </h1>
+
+    <p class="descripcion">
+      La época más mágica del año ha llegado...
+      <br><br>
+      Y queremos compartir contigo una noche
+      llena de alegría, luces, risas
+      y espíritu navideño.
+    </p>
+
+    <div
+      class="sobre"
+      id="sobre"
+      role="button"
+      tabindex="0"
+      aria-label="Abrir invitación">
+    </div>
+
+    <button class="boton" id="abrir">
+      ✨ Abrir mi invitación ✨
+    </button>
+
+    <p class="pie">
+      Hecho con mucho cariño ❤️
+    </p>
+
+  </section>
+
+  <!-- INVITACIÓN -->
+
+  <section class="pantalla tarjeta" id="invitacion">
+
+    <div class="adornos">
+      🎄 ✨ 🎁
+    </div>
+
+    <p class="etiqueta">
+      Estás cordialmente invitado a
+    </p>
+
+    <h2 class="titulo">
+      Nuestra Posada
+    </h2>
+
+    <p class="descripcion">
+      Entre luces, abrazos y buenos deseos,
+      queremos celebrar juntos
+      la magia de la Navidad.
+      <br><br>
+      ¡Ven a disfrutar de una noche inolvidable!
+    </p>
+
+    <div class="separador">
+      ✦ ✦ ✦
+    </div>
+
+    <p class="etiqueta">
+      Reserva la fecha
+    </p>
+
+    <div class="fecha-grande">
+      18
+    </div>
+
+    <div class="dato">
+      Viernes de diciembre<br>
+      2026
+    </div>
+
+    <p class="etiqueta">
+      Hora
+    </p>
+
+    <div class="dato">
+      Después de las 6:00 p. m.
+    </div>
+
+    <p class="etiqueta">
+      Lugar
+    </p>
+
+    <div class="dato">
+      📍 Tláhuac<br>
+      Av. Estanislao<br>
+      Calle Mar de los Vapores
+    </div>
+
+    <div class="separador">
+      ✦ ✦ ✦
+    </div>
+
+    <p class="etiqueta">
+      Falta muy poquito
+    </p>
+
+    <!-- CONTADOR -->
+
+    <div class="contador" id="contador">
+
+      <div class="caja">
+        <span class="numero" id="dias">00</span>
+        <span class="unidad">Días</span>
+      </div>
+
+      <div class="caja">
+        <span class="numero" id="horas">00</span>
+        <span class="unidad">Horas</span>
+      </div>
+
+      <div class="caja">
+        <span class="numero" id="minutos">00</span>
+        <span class="unidad">Minutos</span>
+      </div>
+
+      <div class="caja">
+        <span class="numero" id="segundos">00</span>
+        <span class="unidad">Segundos</span>
+      </div>
+
+    </div>
+
+    <p id="estadoCuenta" aria-live="polite"></p>
+
+    <div class="mensaje-final">
+      ¡Te esperamos!
+    </div>
+
+    <p style="font-size:13px; line-height:1.8">
+      Porque los mejores momentos
+      se viven con las personas especiales.
+      <br>
+      ¡No faltes! ❤️
+    </p>
+
+    <button class="volver" id="cerrar">
+      ← Volver al sobre
+    </button>
+
+  </section>
+
+</main>
+
+<script>
+
+/* ABRIR Y CERRAR INVITACIÓN */
+
+const inicio = document.getElementById("inicio");
+const invitacion = document.getElementById("invitacion");
+
+function abrirInvitacion() {
+  inicio.style.display = "none";
+  invitacion.style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function cerrarInvitacion() {
+  invitacion.style.display = "none";
+  inicio.style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("abrir")
+  .addEventListener("click", abrirInvitacion);
+
+const sobre = document.getElementById("sobre");
+
+sobre.addEventListener("click", abrirInvitacion);
+
+sobre.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    abrirInvitacion();
+  }
+});
+
+document.getElementById("cerrar")
+  .addEventListener("click", cerrarInvitacion);
+
+
+/* NIEVE ANIMADA */
+
+const nieve = document.getElementById("nieve");
+
+for (let i = 0; i < 45; i++) {
+
+  const copo = document.createElement("span");
+
+  copo.className = "copo";
+  copo.textContent = "❄";
+
+  copo.style.left =
+    Math.random() * 100 + "%";
+
+  copo.style.fontSize =
+    (8 + Math.random() * 15) + "px";
+
+  copo.style.animationDuration =
+    (6 + Math.random() * 10) + "s";
+
+  copo.style.animationDelay =
+    (-Math.random() * 15) + "s";
+
+  nieve.appendChild(copo);
+}
+
+
+/* CUENTA REGRESIVA */
+
+const fechaEvento =
+  new Date("2026-12-18T18:00:00-06:00");
+
+function actualizarContador() {
+
+  const ahora = new Date();
+  const diferencia = fechaEvento - ahora;
+
+  if (diferencia <= 0) {
+
+    document.getElementById("contador")
+      .style.display = "none";
+
+    document.getElementById("estadoCuenta")
+      .textContent =
+      "🎄 ¡Llegó el día de nuestra posada! 🎉";
+
+    return;
+  }
+
+  const dias =
+    Math.floor(diferencia / 86400000);
+
+  const horas =
+    Math.floor((diferencia / 3600000) % 24);
+
+  const minutos =
+    Math.floor((diferencia / 60000) % 60);
+
+  const segundos =
+    Math.floor((diferencia / 1000) % 60);
+
+  document.getElementById("dias")
+    .textContent = dias;
+
+  document.getElementById("horas")
+    .textContent =
+    String(horas).padStart(2, "0");
+
+  document.getElementById("minutos")
+    .textContent =
+    String(minutos).padStart(2, "0");
+
+  document.getElementById("segundos")
+    .textContent =
+    String(segundos).padStart(2, "0");
+}
+
+actualizarContador();
+
+setInterval(actualizarContador, 1000);
+
+</script>
+
+</body>
+</html>
